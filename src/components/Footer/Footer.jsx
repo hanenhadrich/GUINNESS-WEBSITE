@@ -79,6 +79,8 @@ const Footer = () => {
         <div className="footer-bottom">
           © {new Date().getFullYear()} Guinness Coworking Space |
           Tous droits réservés | Réalisé par <strong>Hanen Riguen</strong>.
+
+          
         </div>
       </Container>
     </footer>
