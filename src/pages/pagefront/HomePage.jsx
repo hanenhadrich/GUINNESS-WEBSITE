@@ -12,6 +12,8 @@ import {
 
 // Importation de ta propre image
 import accueil from "../../assets/entre.jpg";
+import imageAccueil from "../../assets/accueil.jpg";
+import imageSalle from "../../assets/salle.jpg";
 
 const HomePage = () => {
   return (
@@ -76,7 +78,7 @@ const HomePage = () => {
             <Col lg={6}>
               <img
                 // src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
-                src="src/assets/accueil.jpg"
+                src={imageAccueil}
                 alt="Espace de travail moderne"
                 className="home-intro-image"
               />
@@ -193,7 +195,7 @@ const HomePage = () => {
             <Col lg={6}>
               <img
                 // src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85"
-                src="src/assets/salle.jpg"
+                src={imageSalle}
                 alt="Espace coworking lumineux"
                 className="home-benefits-image"
               />

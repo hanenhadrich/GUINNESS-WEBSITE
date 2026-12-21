@@ -2,8 +2,6 @@
 import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import {
-  FaFacebookF,
-  FaInstagram,
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
@@ -27,10 +25,6 @@ const Footer = () => {
               aux études et au développement de vos projets.
             </p>
 
-            <div className="footer-socials">
-              <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-              <a href="#" aria-label="Instagram"><FaInstagram /></a>
-            </div>
           </Col>
 
           <Col sm={6} lg={2}>

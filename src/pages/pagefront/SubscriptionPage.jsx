@@ -1,5 +1,7 @@
 
 import { Container, Row, Col, Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import pricingHero from '../../assets/entre.jpg';
 import {
   FaCheck,
   FaArrowRight,
@@ -55,7 +57,10 @@ const SubscriptionPage = () => {
   return (
     <div className="pricing-page">
 
-      <section className="pricing-hero">
+      <section
+        className="pricing-hero"
+        style={{ backgroundImage: `linear-gradient(90deg, rgba(9, 20, 48, .94), rgba(9, 20, 48, .43)), url(${pricingHero})` }}
+      >
         <div className="pricing-hero-overlay">
           <Container>
             <Row className="align-items-center">
@@ -75,7 +80,7 @@ const SubscriptionPage = () => {
                   un environnement inspirant.
                 </p>
 
-                <Button href="/espaces" className="pricing-hero-button">
+                <Button as={Link} to="/espaces" className="pricing-hero-button">
                   Découvrir nos espaces <FaArrowRight className="ms-2" />
                 </Button>
               </Col>
@@ -137,7 +142,7 @@ const SubscriptionPage = () => {
                     ))}
                   </ul>
 
-                  <Button href="/contact" className="pricing-plan-button">
+                  <Button as={Link} to="/contact" className="pricing-plan-button">
                     Demander les tarifs <FaArrowRight />
                   </Button>
                 </article>
@@ -190,7 +195,7 @@ const SubscriptionPage = () => {
           <span>VOTRE PROCHAINE ÉTAPE COMMENCE ICI</span>
           <h2>Prêt à découvrir Guinness ?</h2>
           <p>Contactez notre équipe pour connaître nos disponibilités et nos tarifs.</p>
-          <Button href="/contact">
+          <Button as={Link} to="/contact">
             Parlons de votre projet <FaArrowRight className="ms-2" />
           </Button>
         </Container>

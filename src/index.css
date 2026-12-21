@@ -131,7 +131,28 @@ img {
 
 .premium-navbar .nav-link:hover,
 .premium-navbar .nav-link.active {
-  color: var(--gold);
+  color: var(--navy-2);
+}
+
+.premium-navbar .nav-link.active {
+  position: relative;
+}
+
+.premium-navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 5px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.premium-navbar a:focus-visible,
+.premium-footer a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(255, 210, 31, .75);
+  outline-offset: 3px;
 }
 
 /* Boutons */
@@ -440,9 +461,9 @@ img {
 .contact-hero {
   padding: 105px 0 100px;
   color: white;
-  background:
-    linear-gradient(110deg, rgba(9, 19, 42, .96), rgba(16, 29, 58, .76)),
-    url('src/assets/about1.jpg') center/cover;
+  background-color: var(--navy);
+  background-position: center;
+  background-size: cover;
 }
 
 .about-hero span,
@@ -574,9 +595,9 @@ img {
 .pricing-hero {
   min-height: 550px;
   color: white;
-  background:
-    linear-gradient(90deg, rgba(9, 20, 48, .94), rgba(9, 20, 48, .43)),
-    url('src/assets/entre.jpg') center/cover;
+  background-color: var(--navy);
+  background-position: center;
+  background-size: cover;
 }
 
 .pricing-hero-overlay {
@@ -1174,3 +1195,47 @@ img {
   }
 }
 
+
+
+/* =====================================================
+   14. FINITIONS ACCESSIBILITÉ ET PETITS ÉCRANS
+===================================================== */
+
+@media (max-width: 991px) {
+  .premium-navbar .nav-link.active::after {
+    left: 0;
+    right: auto;
+    width: 34px;
+    bottom: 2px;
+  }
+}
+
+@media (max-width: 575px) {
+  .home-hero {
+    min-height: 560px;
+  }
+
+  .home-primary-btn,
+  .home-secondary-btn,
+  .spaces-button,
+  .pricing-hero-button,
+  .about-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-form-card {
+    padding: 22px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

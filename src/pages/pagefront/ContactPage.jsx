@@ -1,5 +1,7 @@
 
+import { useState } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
+import aboutHero from '../../assets/about1.jpg';
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -9,10 +11,28 @@ import {
 } from 'react-icons/fa';
 
 const ContactPage = () => {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const subject = formData.get('subject');
+    const message = formData.get('message');
+    const body = `Nom : ${name}\nEmail : ${email}\n\n${message}`;
+    const mailto = `mailto:guinnesscoworkingspace@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    setSubmitted(true);
+  };
+
   return (
     <div className="contact-page">
 
-      <section className="contact-hero">
+      <section
+        className="contact-hero"
+        style={{ backgroundImage: `linear-gradient(110deg, rgba(9, 19, 42, .96), rgba(16, 29, 58, .76)), url(${aboutHero})` }}
+      >
         <Container>
           <span>RESTONS EN CONTACT</span>
           <h1>Parlons de votre prochain projet</h1>
@@ -76,13 +96,14 @@ const ContactPage = () => {
                   comment nous pouvons vous aider.
                 </p>
 
-                <Form>
+                <Form onSubmit={handleSubmit}>
                   <Row>
                     <Col md={6}>
                       <Form.Group className="mb-3">
                         <Form.Label>Nom complet</Form.Label>
                         <Form.Control
                           type="text"
+                          name="name"
                           placeholder="Votre nom"
                           required
                         />
@@ -94,6 +115,7 @@ const ContactPage = () => {
                         <Form.Label>Adresse email</Form.Label>
                         <Form.Control
                           type="email"
+                          name="email"
                           placeholder="exemple@email.com"
                           required
                         />
@@ -105,6 +127,7 @@ const ContactPage = () => {
                     <Form.Label>Objet</Form.Label>
                     <Form.Control
                       type="text"
+                      name="subject"
                       placeholder="Objet de votre message"
                       required
                     />
@@ -114,20 +137,22 @@ const ContactPage = () => {
                     <Form.Label>Votre message</Form.Label>
                     <Form.Control
                       as="textarea"
+                      name="message"
                       rows={5}
                       placeholder="Écrivez votre message..."
                       required
                     />
                   </Form.Group>
 
-                  <Button type="button" className="contact-submit-btn">
+                  <Button type="submit" className="contact-submit-btn">
                     Envoyer le message <FaArrowRight className="ms-2" />
                   </Button>
                 </Form>
 
-                <small className="text-muted d-block mt-3">
-                  Le formulaire est visuel pour le moment.
-                  L'envoi sera activé après la connexion au backend.
+                <small className="text-muted d-block mt-3" role="status">
+                  {submitted
+                    ? "Votre application e-mail devrait s'ouvrir avec votre message prêt à être envoyé."
+                    : "L'envoi utilise votre application e-mail. Aucun message n'est enregistré sur le site pour le moment."}
                 </small>
               </div>
             </Col>

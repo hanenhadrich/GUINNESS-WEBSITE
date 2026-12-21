@@ -45,6 +45,7 @@ const Navbar = () => {
         {/* MENU MOBILE */}
         <BootstrapNavbar.Toggle
           aria-controls="main-navbar"
+          aria-label="Ouvrir ou fermer le menu de navigation"
         />
 
         <BootstrapNavbar.Collapse id="main-navbar">

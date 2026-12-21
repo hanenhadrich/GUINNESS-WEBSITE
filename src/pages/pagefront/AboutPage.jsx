@@ -7,12 +7,17 @@ import {
   FaCheckCircle
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import imageSalle from '../../assets/salle.jpg';
+import aboutHero from '../../assets/about1.jpg';
 
 const AboutPage = () => {
   return (
     <div className="about-page">
 
-      <section className="about-hero">
+      <section
+        className="about-hero"
+        style={{ backgroundImage: `linear-gradient(110deg, rgba(9, 19, 42, .96), rgba(16, 29, 58, .76)), url(${aboutHero})` }}
+      >
         <Container>
           <span>QUI SOMMES-NOUS ?</span>
           <h1>À propos de Guinness</h1>
@@ -27,8 +32,7 @@ const AboutPage = () => {
           <Row className="align-items-center g-5">
             <Col lg={6}>
               <img
-                // src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
-                src="src/assets/salle.jpg"
+                src={imageSalle}
                 alt="Intérieur d'un espace de coworking"
                 className="about-image"
               />

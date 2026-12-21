@@ -1,6 +1,7 @@
 
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import aboutHero from '../../assets/about1.jpg';
 import { FaArrowRight, FaLaptop, FaBookOpen, FaUsers } from 'react-icons/fa';
 import imageCoworking from "../../assets/entre1.jpeg";
 import imageEtude from "../../assets/waw.jpg";
@@ -46,7 +47,10 @@ const SpacesPage = () => {
   return (
     <div className="spaces-page">
 
-      <section className="spaces-hero">
+      <section
+        className="spaces-hero"
+        style={{ backgroundImage: `linear-gradient(110deg, rgba(9, 19, 42, .96), rgba(16, 29, 58, .76)), url(${aboutHero})` }}
+      >
         <Container>
           <span>NOS ESPACES</span>
           <h1>Un lieu pour chaque ambition</h1>
